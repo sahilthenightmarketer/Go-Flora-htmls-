@@ -6,13 +6,71 @@
 <title>Our Story — Gauflora (Sample Design)</title>
 <link rel="stylesheet" href="common.css">
 <style>
+  @keyframes storyFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes storySoftScale {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes storyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes storyLineGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes imageSheen {
+    0%, 45% { transform: translateX(-120%); }
+    70%, 100% { transform: translateX(120%); }
+  }
+  .story-hero .kept-tag,
+  .story-hero .label,
+  .story-hero h1,
+  .story-hero p,
+  .pmv-card,
+  .narrative-text,
+  .narrative-img,
+  .value-card,
+  .process-step,
+  .sourcing-img,
+  .sourcing-text,
+  .founder-section blockquote {
+    animation: storyFadeUp 0.85s ease both;
+  }
+
   /* ── Hero ── */
-  .story-hero { text-align: center; padding-bottom: 4rem; }
+  .story-hero {
+    position: relative;
+    min-height: calc(100vh - 104px);
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 7rem 0 5rem;
+    overflow: hidden;
+  }
+  .story-hero::before,
+  .story-hero::after {
+    content: '';
+    position: absolute;
+    width: 18rem;
+    height: 18rem;
+    border: 1px solid rgba(184,129,26,0.18);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .story-hero::before { left: -7rem; top: 18%; }
+  .story-hero::after { right: -6rem; bottom: 10%; }
+  .story-hero .wrap { position: relative; z-index: 1; }
+  .story-hero .label { animation-delay: 0.08s; }
   .story-hero h1 {
     font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
     font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--green); margin: 1rem 0 1.6rem; line-height: 1.15;
+    animation-delay: 0.16s;
   }
-  .story-hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+  .story-hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.85; animation-delay: 0.26s; }
 
   /* ── Quote block ── */
   .quote-block { background: var(--cream2); text-align: center; }
@@ -22,9 +80,32 @@
   }
 
   /* ── Purpose / Mission / Vision (3 col) ── */
+  .pmv-section { min-height: 100vh; display: flex; align-items: center; }
   .pmv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .pmv-card { text-align: center; padding: 0 1rem; }
-  .pmv-card .num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.4rem; color: var(--gold); margin-bottom: 0.8rem; }
+  .pmv-card {
+    position: relative;
+    text-align: center;
+    padding: 2.4rem 1.4rem;
+    transition: transform .35s ease, background .35s ease, box-shadow .35s ease;
+  }
+  .pmv-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
+    transform: scaleX(0.4);
+    transform-origin: center;
+    opacity: 0.75;
+    transition: transform .35s ease, border-color .35s ease;
+  }
+  .pmv-card:hover { background: rgba(255,255,255,0.28); box-shadow: 0 22px 60px rgba(30,58,42,0.08); transform: translateY(-6px); }
+  .pmv-card:hover::before { border-bottom-color: var(--border); transform: scaleX(1); }
+  .pmv-card:nth-child(1) { animation-delay: 0.08s; }
+  .pmv-card:nth-child(2) { animation-delay: 0.18s; }
+  .pmv-card:nth-child(3) { animation-delay: 0.28s; }
+  .pmv-card .num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.4rem; color: var(--gold); margin-bottom: 0.8rem; transition: transform .35s ease; }
+  .pmv-card:hover .num { transform: translateY(-3px); }
   .pmv-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
   .pmv-card h3 { font-family: 'Josefin Sans', sans-serif; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--green); font-weight: 700; margin-bottom: 1rem; }
   .pmv-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
@@ -32,37 +113,71 @@
   /* ── Sacred story narrative ── */
   .narrative-section { background: var(--green); color: var(--white); }
   .narrative-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .narrative-text { animation-delay: 0.08s; }
   .narrative-text .label { color: var(--gold); margin-bottom: 1rem; }
   .narrative-text h2 {
     font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
     font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--white); margin-bottom: 1.6rem; line-height: 1.3;
   }
   .narrative-text p { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.9; margin-bottom: 1.1rem; }
+  .narrative-img { animation: storySoftScale 0.9s ease both; animation-delay: 0.18s; }
   .narrative-img .ph { aspect-ratio: 4/5; font-size: 5rem; }
 
   /* ── Values (NEW) ── */
   .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-  .value-card { background: var(--white); border: 1px solid var(--border); padding: 2rem 1.6rem; }
-  .value-card .icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .value-card { background: var(--white); border: 1px solid var(--border); padding: 2rem 1.6rem; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .value-card:hover { border-color: rgba(184,129,26,0.5); box-shadow: 0 18px 45px rgba(30,58,42,0.08); transform: translateY(-5px); }
+  .value-card .icon { font-size: 1.6rem; margin-bottom: 1rem; display: inline-block; transition: transform .35s ease; }
+  .value-card:hover .icon { transform: translateY(-4px) rotate(-4deg); }
   .value-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green); margin-bottom: 0.7rem; }
   .value-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
 
   /* ── Process (NEW) ── */
   .process-section { background: var(--cream2); }
   .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
-  .process-grid::before { content:''; position: absolute; top: 1.6rem; left: 10%; right: 10%; height: 1px; background: var(--border); z-index: 0; }
+  .process-grid::before { content:''; position: absolute; top: 1.6rem; left: 10%; right: 10%; height: 1px; background: var(--border); z-index: 0; transform-origin: left; animation: storyLineGrow 1s ease both; }
   .process-step { position: relative; z-index: 1; text-align: center; }
   .process-num {
     width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--white); border: 1.5px solid var(--gold);
     display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
     font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--gold);
   }
+  .process-step:nth-child(1) { animation-delay: 0.05s; }
+  .process-step:nth-child(2) { animation-delay: 0.14s; }
+  .process-step:nth-child(3) { animation-delay: 0.23s; }
+  .process-step:nth-child(4) { animation-delay: 0.32s; }
+  .process-step:hover .process-num { animation: storyFloat 1.6s ease-in-out infinite; }
   .process-step h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green); margin-bottom: 0.6rem; }
   .process-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
 
   /* ── Sourcing ── */
   .sourcing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
   .sourcing-img .ph { aspect-ratio: 16/11; font-size: 4rem; }
+  .narrative-img .ph,
+  .sourcing-img .ph {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 28px 70px rgba(26,16,8,0.16);
+    isolation: isolate;
+  }
+  .narrative-img .ph::before,
+  .sourcing-img .ph::before {
+    content: '';
+    position: absolute;
+    inset: 1rem;
+    border: 1px solid rgba(184,129,26,0.34);
+    z-index: -1;
+  }
+  .narrative-img .ph::after,
+  .sourcing-img .ph::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.22), transparent 80%);
+    transform: translateX(-120%);
+    animation: imageSheen 5s ease-in-out infinite;
+  }
 
   /* ── Founder ── */
   .founder-section { text-align: center; background: var(--cream2); }
@@ -73,8 +188,20 @@
 
   @media (max-width: 950px) {
     .pmv-grid, .values-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .pmv-section { min-height: auto; }
     .narrative-grid, .sourcing-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .process-grid::before { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 </style>
 </head>
@@ -111,7 +238,7 @@
 </section>
 
 <!-- Purpose / Mission / Vision -->
-<section class="section--sm">
+<section class="section--sm pmv-section">
   <div class="wrap">
     <div class="pmv-grid">
       <div class="pmv-card">
