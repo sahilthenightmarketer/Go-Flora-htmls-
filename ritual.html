@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Panchtatva Journal — Gauflora (Sample Design)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ── Intro ── */
+  .ritual-intro { text-align: center; padding-bottom: 3rem; }
+  .ritual-intro h1 {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(2.6rem, 5vw, 4.4rem); color: var(--green); margin: 1rem 0 1.6rem; line-height: 1.1;
+  }
+  .ritual-intro p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+
+  /* ── Element blocks ── */
+  .element-block { border-top: 1px solid var(--border); }
+  .element-inner {
+    display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 5rem; align-items: center;
+    padding: 5.5rem 0;
+  }
+  .element-block:nth-child(even) .element-inner { direction: rtl; }
+  .element-block:nth-child(even) .element-inner > * { direction: ltr; }
+  .element-visual { position: relative; }
+  .element-visual .ph { aspect-ratio: 4/5; font-size: 5rem; }
+  .element-tag {
+    position: absolute; top: 1.2rem; left: 1.2rem;
+    font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--white);
+    background: rgba(26,16,8,0.55); padding: 0.4rem 0.8rem;
+  }
+  .element-quote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: 1.35rem; color: var(--green); line-height: 1.5; margin: 1rem 0 1.6rem;
+  }
+  .element-body p { font-size: 0.92rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.4rem; }
+  .element-instruction {
+    background: var(--cream2); border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem; font-size: 0.88rem; color: var(--ink); line-height: 1.75; margin-bottom: 1.8rem;
+  }
+  .element-instruction strong { font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+  .sanskrit-name { font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+
+  /* backgrounds per element to differentiate visually */
+  .el-air .ph { background: linear-gradient(135deg, #DCE8DF, #A9C6B0); color: var(--green); }
+  .el-fire .ph { background: linear-gradient(135deg, #F0C48A, var(--terracotta)); color: var(--white); }
+  .el-water .ph { background: linear-gradient(135deg, #CFE3E8, #7FA8B3); color: var(--green); }
+  .el-earth .ph { background: linear-gradient(135deg, #E3D3B0, #A88755); color: var(--white); }
+  .el-space .ph { background: linear-gradient(135deg, var(--green), var(--green2)); color: rgba(255,255,255,0.6); }
+
+  /* ── Closing ── */
+  .closing-section { background: var(--green); color: var(--white); text-align: center; }
+  .closing-section .ornament { color: var(--gold); opacity: 0.8; }
+  .closing-section h2 {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem); max-width: 640px; margin: 1rem auto 1.6rem; line-height: 1.4; color: var(--white);
+  }
+  .closing-section p { max-width: 560px; margin: 0 auto 2rem; color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.8; }
+
+  @media (max-width: 900px) {
+    .element-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .element-block:nth-child(even) .element-inner { direction: ltr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-banner">SAMPLE DESIGN — Ritual Page <span>·</span> New standalone page (currently 404 on live site)</div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="home.html" class="logo">Gau<em>flora</em></a>
+    <nav>
+      <a href="#">Shop All</a>
+      <a href="ritual.html" class="active">Rituals</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="corporate-gifting.html">Corporate Gifting</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <span class="icon-btn">🔍</span>
+      <span class="icon-btn">👤</span>
+      <span class="icon-btn">🛍 <span class="cart-dot"></span></span>
+    </div>
+  </div>
+</header>
+
+<section class="ritual-intro">
+  <div class="wrap wrap--narrow">
+    <span class="label">A Gauflora Journal — The Panchtatva</span>
+    <h1>Take Your Time.</h1>
+    <p>Gomaya is sun-dried, never force-cured. Flowers are gathered at the hour their fragrance is strongest. Each ritual below is built from five elements that ask for patience rather than speed — Air, Fire, Water, Earth and Space.</p>
+  </div>
+</section>
+
+<!-- Air -->
+<div class="element-block el-air">
+  <div class="wrap element-inner">
+    <div class="element-visual"><div class="ph">🌬️</div><span class="element-tag">Vayu · Air</span></div>
+    <div class="element-body">
+      <span class="sanskrit-name">01 — Air</span>
+      <p class="element-quote">"There's a particular quiet just after the incense is lit — before the fragrance has even reached you, but you already know it's coming."</p>
+      <p>Air is the element that carries fragrance. Without it, no aroma travels through a room, no floral note lifts to the senses. In ritual, Air governs breath — the first and last act of every moment of calm.</p>
+      <div class="element-instruction"><strong>The Ritual</strong>Light the tip until it catches a small flame, then gently blow it out and let a thin trail of smoke rise. Carry it slowly through the room; corners hold onto old air the longest.</div>
+      <a href="#" class="btn-outline">Shop Air Rituals</a>
+    </div>
+  </div>
+</div>
+
+<!-- Fire -->
+<div class="element-block el-fire">
+  <div class="wrap element-inner">
+    <div class="element-visual"><div class="ph">🔥</div><span class="element-tag">Agni · Fire</span></div>
+    <div class="element-body">
+      <span class="sanskrit-name">02 — Fire</span>
+      <p class="element-quote">"Some of our earliest memories of home begin with a matchstick and a small brass diya — the flame cupped carefully with one hand until it caught."</p>
+      <p>Fire is how fragrance begins. In Indian tradition, fire is not just light — it is the witness to prayer and the carrier of offerings, turning raw botanical matter into living warmth.</p>
+      <div class="element-instruction"><strong>The Ritual</strong>Set your diya or candle somewhere it can burn undisturbed. Light it with intention — a short pause, a breath, a wish — and let it burn as the space around you slowly warms.</div>
+      <a href="#" class="btn-outline">Shop Fire Rituals</a>
+    </div>
+  </div>
+</div>
+
+<!-- Water -->
+<div class="element-block el-water">
+  <div class="wrap element-inner">
+    <div class="element-visual"><div class="ph">💧</div><span class="element-tag">Jal · Water</span></div>
+    <div class="element-body">
+      <span class="sanskrit-name">03 — Water</span>
+      <p class="element-quote">"The best part of a long day was never the bath itself, but the minute right after — sitting on the edge a little longer, not yet ready to rejoin the noise."</p>
+      <p>Water is the element of release. Just as a clean space begins with water — the washed puja thali, the flowers soaked before offering — it reminds us every meaningful ritual starts with cleansing.</p>
+      <div class="element-instruction"><strong>The Ritual</strong>Run the water warm, not hot, and let it fill slowly. Add your bath salt, brew or bomb, and watch it dissolve completely before you step in.</div>
+      <a href="#" class="btn-outline">Shop Water Rituals</a>
+    </div>
+  </div>
+</div>
+
+<!-- Earth -->
+<div class="element-block el-earth">
+  <div class="wrap element-inner">
+    <div class="element-visual"><div class="ph">🌿</div><span class="element-tag">Prithvi · Earth</span></div>
+    <div class="element-body">
+      <span class="sanskrit-name">04 — Earth</span>
+      <p class="element-quote">"There was always a marigold garland drying somewhere in the house — slowly turning from bright orange to a soft, papery gold."</p>
+      <p>Earth is where every botanical begins — the soil of the Nilgiris, the roots of sandalwood, the petals of marigolds from temple gardens. It is what makes a scent feel grounding rather than fleeting.</p>
+      <div class="element-instruction"><strong>The Ritual</strong>Place your potpourri or planter where morning light reaches it, and let the fragrance settle into the room through the day. Refresh gently with a stir once it begins to fade.</div>
+      <a href="#" class="btn-outline">Shop Earth Rituals</a>
+    </div>
+  </div>
+</div>
+
+<!-- Space -->
+<div class="element-block el-space">
+  <div class="wrap element-inner">
+    <div class="element-visual"><div class="ph">✨</div><span class="element-tag">Akash · Space</span></div>
+    <div class="element-body">
+      <span class="sanskrit-name">05 — Space</span>
+      <p class="element-quote">"After the aarti ends and the bell has stopped ringing, there's always a moment nobody rushes to break."</p>
+      <p>Space is what a ritual creates inside you. What remains once the flame is lit and the fragrance has spread is the pause before prayer begins — the stillness that lets a home feel like a sanctuary.</p>
+      <div class="element-instruction"><strong>The Ritual</strong>Set your urli or diya at the centre of the room, not the edge. Fill it with water and petals, or simply let it sit lit and still.</div>
+      <a href="#" class="btn-outline">Shop Space Rituals</a>
+    </div>
+  </div>
+</div>
+
+<!-- Closing -->
+<section class="closing-section">
+  <div class="wrap wrap--narrow">
+    <div class="ornament">✦ ✦ ✦</div>
+    <h2>"A ritual does not need to be grand. It can begin with one flame, one fragrance, one quiet breath."</h2>
+    <p>Rituals aren't only for festivals — they belong in everyday life, in the morning before work, before guests arrive, or whenever your home needs a little warmth.</p>
+    <a href="#" class="btn-outline light">Shop All Rituals</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Gau<em>flora</em></div>
+        <p class="footer-desc">Premium natural wellness products rooted in India's ritualistic heritage. Handcrafted with purity, tradition, and intention.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul><li><a href="#">Shop All</a></li><li><a href="#">Gift Sets</a></li><li><a href="corporate-gifting.html">Corporate Gifting</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="our-story.html">Our Story</a></li><li><a href="ritual.html">Rituals</a></li><li><a href="#">Contact Us</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Returns</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Gauflora. All rights reserved.</span><span>Sample design — The Night Marketer</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

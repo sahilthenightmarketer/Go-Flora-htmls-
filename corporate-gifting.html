@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Gifting — Gauflora (Sample Design)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ── Hero ── */
+  .cg-hero {
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    min-height: 620px; background: var(--cream);
+  }
+  .cg-hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem max(2.5rem, calc((100vw - 1280px)/2 + 2.5rem)); }
+  .cg-hero-left h1 {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(2.6rem, 4.4vw, 4.2rem); color: var(--green); line-height: 1.1; margin: 1rem 0 1.4rem;
+  }
+  .cg-hero-left p { font-size: 1rem; color: var(--muted); max-width: 460px; margin-bottom: 2.2rem; line-height: 1.75; }
+  .cg-hero-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+  .cg-hero-right { position: relative; overflow: hidden; }
+  .cg-hero-right .ph { width: 100%; height: 100%; font-size: 6rem; }
+
+  /* ── Why corporates ── */
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .why-card { background: var(--white); border: 1px solid var(--border); padding: 2.2rem 1.6rem; text-align: center; }
+  .why-card .icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .why-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--green); line-height: 1.4; }
+
+  /* ── Occasions ── */
+  .occasions-section { background: var(--green); color: var(--white); }
+  .occasions-section .section-head h2 { color: var(--white); }
+  .occasions-section .section-head p { color: rgba(255,255,255,0.65); }
+  .occ-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .occ-chip {
+    display: flex; align-items: center; gap: 0.7rem;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+    padding: 1.1rem 1.3rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.78rem;
+    font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; transition: background .2s;
+  }
+  .occ-chip:hover { background: rgba(255,255,255,0.12); }
+  .occ-chip .e { font-size: 1.2rem; }
+
+  /* ── Hampers ── */
+  .hamper-toolbar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .hamper-count { font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .hamper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  .hamper-card { background: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .hamper-card .ph { aspect-ratio: 4/3; font-size: 2.4rem; position: relative; }
+  .hamper-sku {
+    position: absolute; top: 0.9rem; left: 0.9rem;
+    background: var(--green); color: var(--white);
+    font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.08em; padding: 0.3rem 0.6rem;
+  }
+  .hamper-body { padding: 1.3rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .hamper-items { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+  .hamper-items li { position: relative; padding-left: 0.9rem; }
+  .hamper-items li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .hamper-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+  .hamper-foot .btn-text { font-size: 0.62rem; }
+  .hamper-more-btn { text-align: center; margin-top: 3rem; }
+
+  /* ── How it works ── */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+  .steps-grid::before { content:''; position: absolute; top: 1.6rem; left: 10%; right: 10%; height: 1px; background: var(--border); z-index: 0; }
+  .step { position: relative; z-index: 1; text-align: center; }
+  .step-num {
+    width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--cream); border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 1.3rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--gold);
+  }
+  .step h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--green); }
+
+  /* ── Enquiry ── */
+  .enquiry-section { background: var(--cream2); }
+  .enquiry-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4.5rem; }
+  .enquiry-side p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; margin: 1.2rem 0 1.8rem; }
+  .whatsapp-box {
+    background: var(--green); color: var(--white); padding: 1.6rem; display: flex; gap: 1rem; align-items: center;
+  }
+  .whatsapp-box .e { font-size: 1.6rem; }
+  .whatsapp-box p { color: rgba(255,255,255,0.75); margin: 0.2rem 0 0; font-size: 0.82rem; }
+  .whatsapp-box a { color: var(--gold); font-weight: 600; }
+  form.enquiry-form { background: var(--white); padding: 2.6rem; border: 1px solid var(--border); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .field { display: flex; flex-direction: column; gap: 0.5rem; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
+  }
+  .field input, .field select, .field textarea {
+    border: 1px solid var(--border); background: var(--cream); padding: 0.75rem 0.9rem;
+    font-family: 'Poppins', sans-serif; font-size: 0.88rem; color: var(--ink);
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+  .enquiry-form .btn-primary { width: 100%; text-align: center; margin-top: 0.6rem; border: none; }
+
+  @media (max-width: 1000px) {
+    .cg-hero { grid-template-columns: 1fr; }
+    .why-grid, .occ-grid, .hamper-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .enquiry-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .steps-grid::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-banner">SAMPLE DESIGN — Corporate Gifting Page <span>·</span> New page, not yet live</div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="home.html" class="logo">Gau<em>flora</em></a>
+    <nav>
+      <a href="#">Shop All</a>
+      <a href="ritual.html">Rituals</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="corporate-gifting.html" class="active">Corporate Gifting</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <span class="icon-btn">🔍</span>
+      <span class="icon-btn">👤</span>
+      <span class="icon-btn">🛍 <span class="cart-dot"></span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="cg-hero" style="padding:0;">
+  <div class="cg-hero-left">
+    <span class="label">For Businesses &amp; Teams</span>
+    <h1>Gifts That Feel Like a Ritual.</h1>
+    <p>Premium Gauflora hampers for corporate gifting — rooted in Indian tradition, designed for modern workplaces.</p>
+    <div class="cg-hero-cta">
+      <a href="#enquiry" class="btn-primary btn-gold">Request a Quote</a>
+      <a href="#hampers" class="btn-text">View Hamper Collections</a>
+    </div>
+  </div>
+  <div class="cg-hero-right">
+    <div class="ph dark">🎁</div>
+  </div>
+</section>
+
+<!-- Why corporates -->
+<section class="section--sm">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">Why Corporates Choose Gauflora</span>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="icon">🎨</div><h4>Fully Customizable</h4></div>
+      <div class="why-card"><div class="icon">📦</div><h4>Bulk Orders Welcome</h4></div>
+      <div class="why-card"><div class="icon">🪔</div><h4>Rooted in Tradition</h4></div>
+      <div class="why-card"><div class="icon">🚚</div><h4>Pan-India Delivery</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- Occasions -->
+<section class="occasions-section">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">Every Occasion</span>
+      <h2>One Thoughtful Gift.</h2>
+    </div>
+    <div class="occ-grid">
+      <div class="occ-chip"><span class="e">🪔</span>Diwali Gifting</div>
+      <div class="occ-chip"><span class="e">🎗️</span>Raksha Bandhan</div>
+      <div class="occ-chip"><span class="e">🙏</span>Ganesh Chaturthi</div>
+      <div class="occ-chip"><span class="e">🎊</span>New Year</div>
+      <div class="occ-chip"><span class="e">🏆</span>Employee Awards</div>
+      <div class="occ-chip"><span class="e">👋</span>Client Onboarding</div>
+      <div class="occ-chip"><span class="e">💼</span>Leadership Meets</div>
+      <div class="occ-chip"><span class="e">🌸</span>Everyday Gifting</div>
+    </div>
+  </div>
+</section>
+
+<!-- Hampers -->
+<section id="hampers">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Hamper Collections</span>
+      <h2>Find the Right Hamper<br>for Every Budget.</h2>
+    </div>
+    <div class="hamper-toolbar">
+      <span class="hamper-count">Showing 6 of 18 hampers (GF1–GF18)</span>
+      <span class="hamper-count">Sample shows a subset — full grid carries all 18 SKUs</span>
+    </div>
+    <div class="hamper-grid">
+
+      <div class="hamper-card">
+        <div class="ph gold">🪔<span class="hamper-sku">GF1</span></div>
+        <div class="hamper-body">
+          <ul class="hamper-items">
+            <li>Dual Fragrance Incense (20pc) w/ Ceramic Stand</li>
+            <li>Toran · Rangoli Colors (2) · Havan Cups (4)</li>
+            <li>Smudge Ball (5) · Motichoor Candle</li>
+            <li>Crystal Diya (2) · Rangoli Stencils (3)</li>
+          </ul>
+          <div class="hamper-foot"><span class="label" style="margin:0;">Diwali</span><span class="btn-text">Enquire →</span></div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <div class="ph gold">🕯️<span class="hamper-sku">GF5</span></div>
+        <div class="hamper-body">
+          <ul class="hamper-items">
+            <li>Laxmi Ganesh Idol</li>
+            <li>Dual Fragrance Incense (20pc) w/ Stand</li>
+            <li>Toran · Rangoli Colors (2) · Laxmi Charan</li>
+            <li>Rangoli Stencils (3)</li>
+          </ul>
+          <div class="hamper-foot"><span class="label" style="margin:0;">Diwali</span><span class="btn-text">Enquire →</span></div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <div class="ph gold">🌸<span class="hamper-sku">GF8</span></div>
+        <div class="hamper-body">
+          <ul class="hamper-items">
+            <li>Decorative Toran · Akhand Diya</li>
+            <li>Rose Gold Jar — Pepper Caramel Almond (80g)</li>
+            <li>Rose Gold Jar — Habanero Cashew (80g)</li>
+            <li>Rose Gold Jar — Black Raisins (80g)</li>
+          </ul>
+          <div class="hamper-foot"><span class="label" style="margin:0;">Gourmet</span><span class="btn-text">Enquire →</span></div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <div class="ph gold">💐<span class="hamper-sku">GF9</span></div>
+        <div class="hamper-body">
+          <ul class="hamper-items">
+            <li>Decorative Urli (12″) · Floating Lotus</li>
+            <li>Toran · Wire &amp; Holder Set</li>
+            <li>Dual Fragrance Incense (20pc) w/ Stand</li>
+          </ul>
+          <div class="hamper-foot"><span class="label" style="margin:0;">Festive</span><span class="btn-text">Enquire →</span></div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <div class="ph gold">🕯️<span class="hamper-sku">GF12</span></div>
+        <div class="hamper-body">
+          <ul class="hamper-items">
+            <li>Dual Fragrance Incense (20pc) w/ Stand</li>
+            <li>Subh Labh Hanging Set · Dhoop Cones (10)</li>
+            <li>Marigold Flower &amp; Thread · Cocoroma Candle</li>
+            <li>Double Pearl Diya (2)</li>
+          </ul>
+          <div class="hamper-foot"><span class="label" style="margin:0;">Diwali</span><span class="btn-text">Enquire →</span></div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <div class="ph gold">🌰<span class="hamper-sku">GF18</span></div>
+        <div class="hamper-body">
+          <ul class="hamper-items">
+            <li>Pet Jar — Masala Cranberry (60g)</li>
+            <li>Pet Jar — Blueberry Almond Nutties (60g)</li>
+            <li>Tin Scented Candle (2)</li>
+          </ul>
+          <div class="hamper-foot"><span class="label" style="margin:0;">Everyday</span><span class="btn-text">Enquire →</span></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="hamper-more-btn"><a href="#" class="btn-outline">View All 18 Hampers</a></div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section--sm" style="background:var(--cream2);">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">How It Works</span>
+      <h2>From Enquiry to Doorstep<br>in 4 Simple Steps.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><h4>Share Your Brief</h4></div>
+      <div class="step"><div class="step-num">02</div><h4>Get a Proposal</h4></div>
+      <div class="step"><div class="step-num">03</div><h4>Approve &amp; Customise</h4></div>
+      <div class="step"><div class="step-num">04</div><h4>We Deliver</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry -->
+<section class="enquiry-section" id="enquiry">
+  <div class="wrap">
+    <div class="enquiry-grid">
+      <div class="enquiry-side">
+        <span class="label">Enquiry Form</span>
+        <h2 class="serif" style="font-size:2.2rem; font-style:italic; font-weight:500; color:var(--green); margin-top:0.6rem;">Let's build your perfect hamper.</h2>
+        <p>Fill in the form and our team will get back to you within 24 hours.</p>
+        <div class="whatsapp-box">
+          <span class="e">💬</span>
+          <div>
+            <strong>Prefer to chat?</strong>
+            <p>Message us on WhatsApp → <a href="tel:+919167007598">+91 91670 07598</a></p>
+          </div>
+        </div>
+      </div>
+      <form class="enquiry-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="field"><label>Name</label><input type="text" placeholder="Your name"></div>
+          <div class="field"><label>Company Name</label><input type="text" placeholder="Company"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Email Address</label><input type="email" placeholder="you@company.com"></div>
+          <div class="field"><label>Phone Number</label><input type="tel" placeholder="+91"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Occasion / Event</label><input type="text" placeholder="e.g. Diwali, Employee Awards"></div>
+          <div class="field"><label>Approximate Quantity</label><input type="text" placeholder="e.g. 100"></div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label>Budget per Hamper (₹)</label><input type="text" placeholder="e.g. 800–1200"></div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label>Any specific products or customization requests?</label><textarea placeholder="Tell us more..."></textarea></div>
+        </div>
+        <button class="btn-primary btn-gold" type="submit">Submit Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Gau<em>flora</em></div>
+        <p class="footer-desc">Premium natural wellness products rooted in India's ritualistic heritage. Handcrafted with purity, tradition, and intention.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul><li><a href="#">Shop All</a></li><li><a href="#">Gift Sets</a></li><li><a href="corporate-gifting.html">Corporate Gifting</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="our-story.html">Our Story</a></li><li><a href="ritual.html">Rituals</a></li><li><a href="#">Contact Us</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Returns</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Gauflora. All rights reserved.</span><span>Sample design — The Night Marketer</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

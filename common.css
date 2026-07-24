@@ -1,0 +1,196 @@
+/* ============================================================
+   GAUFLORA — Shared Design System for Page Mockups
+   Reused across: home.html, our-story.html, ritual.html, corporate-gifting.html
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --cream:   #F7F0E3;
+  --cream2:  #EDE3CC;
+  --green:   #1E3A2A;
+  --green2:  #2D5C40;
+  --gold:    #B8811A;
+  --terracotta: #C4622D;
+  --ink:     #1A1008;
+  --muted:   #7A6E5E;
+  --border:  #D4C9A8;
+  --white:   #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+ul { list-style: none; }
+
+.serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+.wrap--narrow { max-width: 900px; }
+
+/* ── Sample-only banner ── */
+.sample-banner {
+  background: var(--ink); color: var(--white);
+  text-align: center; padding: 0.55rem 1rem;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.sample-banner span { color: var(--gold); }
+
+/* ── Header ── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  height: 68px;
+  display: flex; align-items: center;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.logo {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.4rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--green);
+}
+.logo em { color: var(--gold); font-style: normal; }
+nav { display: flex; gap: 2.2rem; }
+nav a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.66rem; font-weight: 600;
+  letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--ink); transition: color .2s;
+}
+nav a:hover, nav a.active { color: var(--green); }
+.header-icons { display: flex; align-items: center; gap: 1.2rem; }
+.icon-btn { color: var(--ink); position: relative; font-size: 0.9rem; }
+.cart-dot {
+  position: absolute; top: -6px; right: -10px;
+  width: 8px; height: 8px;
+  background: var(--gold); border-radius: 50%;
+}
+
+/* ── Section basics ── */
+section { padding: 6.5rem 0; }
+section.section--sm { padding: 4rem 0; }
+.section-head { margin-bottom: 3.5rem; }
+.section-head.center { text-align: center; }
+.section-head .label { margin-bottom: 0.9rem; }
+.section-head h2 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.02em; color: var(--green);
+  line-height: 1.1;
+}
+.section-head p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--muted);
+  margin-top: 0.85rem; max-width: 480px;
+  line-height: 1.6;
+}
+.section-head.center p { margin-left: auto; margin-right: auto; }
+
+.ornament { text-align: center; color: var(--gold); font-size: 0.9rem; letter-spacing: 0.5rem; opacity: 0.5; margin-bottom: 1rem; }
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-block;
+  padding: 0.9rem 2.4rem;
+  background: var(--green);
+  color: var(--white);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  transition: background .25s, transform .25s;
+}
+.btn-primary:hover { background: var(--green2); transform: translateY(-1px); }
+.btn-gold { background: var(--gold); }
+.btn-gold:hover { background: #a07016; }
+.btn-outline {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  background: transparent;
+  border: 1.5px solid var(--green);
+  color: var(--green);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  transition: all .25s;
+}
+.btn-outline:hover { background: var(--green); color: var(--white); }
+.btn-outline.light { border-color: rgba(255,255,255,0.5); color: var(--white); }
+.btn-outline.light:hover { background: var(--white); color: var(--green); }
+.btn-text {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); border-bottom: 1px solid var(--border);
+  padding-bottom: 2px; transition: color .2s, border-color .2s;
+}
+.btn-text:hover { color: var(--green); border-color: var(--green); }
+
+/* ── Placeholder visual blocks (no real photography yet) ── */
+.ph {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--cream2), var(--border));
+  color: var(--green);
+  font-size: 3rem;
+}
+.ph.dark { background: linear-gradient(135deg, var(--green), var(--green2)); color: rgba(255,255,255,0.5); }
+.ph.gold { background: linear-gradient(135deg, #E8C98A, var(--gold)); color: var(--white); }
+
+/* ── New-section marker (used only on Home/Our Story to flag additions) ── */
+.new-tag {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--white); background: var(--terracotta);
+  padding: 0.3rem 0.7rem; margin-bottom: 1rem;
+}
+.kept-tag {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); background: var(--cream2); border: 1px dashed var(--border);
+  padding: 0.3rem 0.7rem; margin-bottom: 1rem;
+}
+
+/* ── Footer ── */
+footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 4.5rem 0 2rem; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.4fr; gap: 4rem;
+  padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem;
+}
+.footer-logo {
+  font-family: 'Josefin Sans', sans-serif; font-size: 1.4rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem;
+}
+.footer-logo em { color: var(--gold); font-style: normal; }
+.footer-desc { font-size: 0.82rem; line-height: 1.8; margin-bottom: 1.5rem; color: rgba(255,255,255,0.5); }
+.footer-col h4 {
+  font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-col ul li a { font-size: 0.82rem; color: rgba(255,255,255,0.55); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255,255,255,0.4);
+}
+
+@media (max-width: 900px) {
+  nav { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}

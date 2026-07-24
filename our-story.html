@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Gauflora (Sample Design)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ── Hero ── */
+  .story-hero { text-align: center; padding-bottom: 4rem; }
+  .story-hero h1 {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--green); margin: 1rem 0 1.6rem; line-height: 1.15;
+  }
+  .story-hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+
+  /* ── Quote block ── */
+  .quote-block { background: var(--cream2); text-align: center; }
+  .quote-block blockquote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(1.4rem, 2.6vw, 2rem); color: var(--green); max-width: 780px; margin: 0 auto; line-height: 1.6;
+  }
+
+  /* ── Purpose / Mission / Vision (3 col) ── */
+  .pmv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .pmv-card { text-align: center; padding: 0 1rem; }
+  .pmv-card .num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.4rem; color: var(--gold); margin-bottom: 0.8rem; }
+  .pmv-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  .pmv-card h3 { font-family: 'Josefin Sans', sans-serif; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--green); font-weight: 700; margin-bottom: 1rem; }
+  .pmv-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+
+  /* ── Sacred story narrative ── */
+  .narrative-section { background: var(--green); color: var(--white); }
+  .narrative-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .narrative-text .label { color: var(--gold); margin-bottom: 1rem; }
+  .narrative-text h2 {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--white); margin-bottom: 1.6rem; line-height: 1.3;
+  }
+  .narrative-text p { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.9; margin-bottom: 1.1rem; }
+  .narrative-img .ph { aspect-ratio: 4/5; font-size: 5rem; }
+
+  /* ── Values (NEW) ── */
+  .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .value-card { background: var(--white); border: 1px solid var(--border); padding: 2rem 1.6rem; }
+  .value-card .icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .value-card h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green); margin-bottom: 0.7rem; }
+  .value-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── Process (NEW) ── */
+  .process-section { background: var(--cream2); }
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+  .process-grid::before { content:''; position: absolute; top: 1.6rem; left: 10%; right: 10%; height: 1px; background: var(--border); z-index: 0; }
+  .process-step { position: relative; z-index: 1; text-align: center; }
+  .process-num {
+    width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--white); border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--gold);
+  }
+  .process-step h4 { font-family: 'Josefin Sans', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green); margin-bottom: 0.6rem; }
+  .process-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── Sourcing ── */
+  .sourcing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .sourcing-img .ph { aspect-ratio: 16/11; font-size: 4rem; }
+
+  /* ── Founder ── */
+  .founder-section { text-align: center; background: var(--cream2); }
+  .founder-section blockquote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: var(--green); max-width: 700px; margin: 1.5rem auto; line-height: 1.7;
+  }
+
+  @media (max-width: 950px) {
+    .pmv-grid, .values-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .narrative-grid, .sourcing-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .process-grid::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-banner">SAMPLE DESIGN — Our Story Page <span>·</span> Updates existing /pages/about-us — new sections marked</div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="home.html" class="logo">Gau<em>flora</em></a>
+    <nav>
+      <a href="#">Shop All</a>
+      <a href="ritual.html">Rituals</a>
+      <a href="our-story.html" class="active">Our Story</a>
+      <a href="corporate-gifting.html">Corporate Gifting</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <span class="icon-btn">🔍</span>
+      <span class="icon-btn">👤</span>
+      <span class="icon-btn">🛍 <span class="cart-dot"></span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="story-hero">
+  <div class="wrap wrap--narrow">
+    <span class="kept-tag">Existing — Unchanged</span>
+    <span class="label" style="display:block;">The Floral Soul of Gomaya</span>
+    <h1>Born from Gaumata.<br>Blossomed through Nature.</h1>
+    <p>Gauflora is rooted in the ancient art of Indian ritual — revived for the modern home through premium natural fragrances and mindful craft. What the world sees as waste, we see as worship.</p>
+  </div>
+</section>
+
+<!-- Purpose / Mission / Vision -->
+<section class="section--sm">
+  <div class="wrap">
+    <div class="pmv-grid">
+      <div class="pmv-card">
+        <span class="kept-tag">Existing</span>
+        <div class="num">01</div>
+        <h4>Purpose</h4>
+        <h3>Why We Exist</h3>
+        <p>To preserve and celebrate India's ritualistic heritage by transforming traditional aromas into meaningful experiences that inspire comfort, connection, and wellbeing.</p>
+      </div>
+      <div class="pmv-card">
+        <span class="kept-tag">Existing</span>
+        <div class="num">02</div>
+        <h4>Mission</h4>
+        <h3>What We Do</h3>
+        <p>Creating premium natural products inspired by purity, rituals, and authenticity — for people who seek more than fragrance. They seek calmness, nostalgia, and a deeper connection with their space.</p>
+      </div>
+      <div class="pmv-card">
+        <span class="new-tag">New Section</span>
+        <div class="num">03</div>
+        <h4>Vision</h4>
+        <h3>Where We're Headed</h3>
+        <p>A world where every Indian home has easy access to pure, chemical-free rituals — where ancient tradition sits comfortably alongside modern life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sacred Story narrative -->
+<section class="narrative-section">
+  <div class="wrap">
+    <span class="kept-tag" style="background:transparent;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.6);">Existing — Unchanged</span>
+    <div class="narrative-grid" style="margin-top:1.5rem;">
+      <div class="narrative-text">
+        <span class="label">Our Sacred Story</span>
+        <h2>Where reverence became a ritual.</h2>
+        <p>Some brands begin with a product. Gauflora began with a feeling — the feeling of sitting beside our grandparents during prayer, the fragrance of fresh flowers kept near the mandir, the quiet presence of cows, and the calm that came from simple everyday rituals.</p>
+        <p>Gauflora was born from a deep reverence for Gaumata and a vision to transform the sacred gift of cow dung into beautiful, purposeful products, inspired by ancient Vedic wisdom.</p>
+        <p>We partner with ethical gaushalas across India, ensuring our raw materials come from cows treated with love and respect.</p>
+      </div>
+      <div class="narrative-img"><div class="ph dark">🐄</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sacred Values — NEW -->
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="new-tag">New Section</span>
+      <span class="label" style="display:block;">What We Stand For</span>
+      <h2>Our Sacred Values</h2>
+      <p>These principles guide every part of our work — from sourcing, to crafting, to the moment a product reaches your home.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="icon">🕉️</div>
+        <h4>Sacred Reverence</h4>
+        <p>We honour Gaumata in every step, treating her gift as an offering — never a raw material.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🌾</div>
+        <h4>Living Purity</h4>
+        <p>No synthetic fillers, no shortcuts — every ingredient is used exactly as nature intended.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🤲</div>
+        <h4>Artisan Community</h4>
+        <p>Every piece is hand-crafted by families and gaushala partners practising this craft for generations.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">✋</div>
+        <h4>Honest Craft</h4>
+        <p>From sourcing to packaging, every step is done with the care we'd want in our own homes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process — NEW -->
+<section class="process-section">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="new-tag">New Section</span>
+      <span class="label" style="display:block;">The Process</span>
+      <h2>From Gaushala to Your Sacred Space</h2>
+      <p>Follow the transformation where Gaumata's gift meets nature's beauty to become a product of divine purpose.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h4>Sacred Collection</h4>
+        <p>We respectfully collect fresh gomaya from our partner gaushalas, where cows are cared for with love.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h4>Floral Blending</h4>
+        <p>Marigold, rose and temple flowers are folded in — chosen for fragrance and their place in ritual.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h4>Traditional Crafting</h4>
+        <p>Artisan families shape, dry and finish each piece by hand, using techniques passed down for generations.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <h4>Blessing &amp; Packaging</h4>
+        <p>Every product is blessed before it's packaged with care — ready to bring stillness into your home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sourcing -->
+<section>
+  <div class="wrap">
+    <span class="kept-tag">Existing — Unchanged</span>
+    <div class="sourcing-grid" style="margin-top:1.5rem;">
+      <div class="sourcing-img"><div class="ph">🗺️</div></div>
+      <div class="sourcing-text">
+        <span class="label">Sourcing</span>
+        <h2 class="serif" style="font-size:2rem; font-style:italic; color:var(--green); margin:0.8rem 0 1.2rem;">Drawn from Across India.</h2>
+        <p style="font-size:0.9rem; color:var(--muted); line-height:1.85;">Inspired by gomaya, flowers, traditional aromas and mindful living, every Gauflora creation turns ordinary moments into moments of warmth, positivity and connection. Ingredients are sourced from regions known for them for centuries — from the rose gardens of Kannauj to the sandalwood forests of Karnataka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Founder's Note -->
+<section class="founder-section">
+  <div class="wrap wrap--narrow">
+    <span class="kept-tag">Existing — Unchanged</span>
+    <span class="label" style="display:block; margin-top:1rem;">Founder's Note</span>
+    <blockquote>"Gauflora is not just a brand. It is a small effort to keep our roots, rituals and feelings alive in a modern world. Every product we make begins with one question — would this feel like home? If the answer is yes, it's ready."</blockquote>
+    <p style="font-family:'Josefin Sans',sans-serif; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);">— Gauflora, Founder &amp; Creator</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Gau<em>flora</em></div>
+        <p class="footer-desc">Premium natural wellness products rooted in India's ritualistic heritage. Handcrafted with purity, tradition, and intention.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul><li><a href="#">Shop All</a></li><li><a href="#">Gift Sets</a></li><li><a href="corporate-gifting.html">Corporate Gifting</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="our-story.html">Our Story</a></li><li><a href="ritual.html">Rituals</a></li><li><a href="#">Contact Us</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Returns</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Gauflora. All rights reserved.</span><span>Sample design — The Night Marketer</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

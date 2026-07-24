@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauflora — Home (Sample Design)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ── Hero (existing, condensed placeholder) ── */
+  .hero-existing {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; background: var(--green); color: var(--white);
+  }
+  .hero-existing .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 3rem 3rem 3rem max(2.5rem, calc((100vw - 1280px)/2 + 2.5rem)); }
+  .hero-existing .hero-left .label { color: var(--gold); }
+  .hero-existing h1 { font-family: 'Josefin Sans', sans-serif; font-size: clamp(2.2rem,4vw,3.4rem); font-weight: 700; text-transform: uppercase; margin: 1rem 0 1rem; line-height: 1.1; }
+  .hero-existing p { color: rgba(255,255,255,0.7); max-width: 380px; margin-bottom: 1.6rem; font-size: 0.92rem; line-height: 1.7; }
+  .hero-existing .ph { color: rgba(255,255,255,0.5); font-size: 5rem; }
+
+  /* ── Elements strip (existing) ── */
+  .elements-strip { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .el-tile { aspect-ratio: 1/1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; color: var(--white); font-family:'Josefin Sans',sans-serif; font-size: 0.72rem; font-weight:700; letter-spacing:0.1em; text-transform: uppercase; }
+  .el-tile .e { font-size: 1.8rem; }
+  .el-tile:nth-child(1) { background: linear-gradient(135deg,#7FA8B3,#4E7986); }
+  .el-tile:nth-child(2) { background: linear-gradient(135deg,#8FB09A,#4E7A5E); }
+  .el-tile:nth-child(3) { background: linear-gradient(135deg,#E08A5B,#C4622D); }
+  .el-tile:nth-child(4) { background: linear-gradient(135deg,#B8935B,#8A6A3E); }
+  .el-tile:nth-child(5) { background: linear-gradient(135deg,var(--green),var(--green2)); }
+
+  /* ── Best sellers (existing, condensed) ── */
+  .bs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+  .bs-card .ph { aspect-ratio: 1/1; font-size: 2rem; }
+  .bs-card .name { font-family:'Josefin Sans',sans-serif; font-size: 0.82rem; font-weight:600; text-transform:uppercase; margin-top:0.8rem; }
+  .bs-card .price { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ── Sacred Story — NEW ── */
+  .sacred-story-section { background: var(--cream2); }
+  .sacred-story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+  .sacred-story-text h2 { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size: clamp(1.9rem,3vw,2.6rem); color: var(--green); line-height: 1.25; margin: 0.6rem 0 1.4rem; }
+  .sacred-story-text p { font-size: 0.92rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.8rem; }
+  .sacred-story-img .ph { aspect-ratio: 4/3; font-size: 4rem; }
+
+  /* ── Shop by moment — NEW ── */
+  .moment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .moment-card { background: var(--white); border: 1px solid var(--border); padding: 2.2rem 1.6rem; transition: box-shadow .2s, transform .2s; }
+  .moment-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .moment-card .e { font-size: 1.9rem; margin-bottom: 1rem; }
+  .moment-card h4 { font-family:'Josefin Sans',sans-serif; font-size: 1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.02em; color: var(--green); margin-bottom: 0.6rem; }
+  .moment-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── Trust badges — NEW ── */
+  .badges-section { background: var(--ink); }
+  .badges-row { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .badge-item { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; padding: 2.2rem 1rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+  .badge-item:last-child { border-right: none; }
+  .badge-item .e { font-size: 1.5rem; }
+  .badge-item span { font-family:'Josefin Sans',sans-serif; font-size: 0.68rem; font-weight:700; letter-spacing:0.08em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+
+  /* ── Instagram — NEW ── */
+  .insta-section { text-align: center; }
+  .insta-handle { font-family:'Josefin Sans',sans-serif; color: var(--gold); font-weight:600; letter-spacing:0.05em; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin-top: 2.5rem; }
+  .insta-grid .ph { aspect-ratio: 1/1; font-size: 1.6rem; }
+
+  @media (max-width: 950px) {
+    .hero-existing, .elements-strip, .sacred-story-grid { grid-template-columns: 1fr; }
+    .elements-strip { grid-template-columns: repeat(3,1fr); }
+    .bs-grid, .moment-grid { grid-template-columns: repeat(2,1fr); }
+    .badges-row { grid-template-columns: repeat(2,1fr); }
+    .insta-grid { grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-banner">SAMPLE DESIGN — Home Page <span>·</span> Existing sections condensed &amp; labeled · New sections marked</div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="home.html" class="logo">Gau<em>flora</em></a>
+    <nav>
+      <a href="#" class="active">Shop All</a>
+      <a href="ritual.html">Rituals</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="corporate-gifting.html">Corporate Gifting</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <span class="icon-btn">🔍</span>
+      <span class="icon-btn">👤</span>
+      <span class="icon-btn">🛍 <span class="cart-dot"></span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Hero — existing, kept -->
+<div style="position:relative;">
+  <span class="kept-tag" style="position:absolute; top:1rem; left:1rem; z-index:2;">Hero — Kept As-Is</span>
+  <section class="hero-existing" style="padding:0;">
+    <div class="hero-left">
+      <span class="label">Air Rituals</span>
+      <h1>Fragrance That Feels Like Home</h1>
+      <p>Light a daily ritual with incense crafted for calm spaces, gentle mornings and mindful evenings.</p>
+      <a href="#" class="btn-primary btn-gold">Shop Air</a>
+    </div>
+    <div class="ph dark" style="min-height:100%;">🌿</div>
+  </section>
+</div>
+
+<!-- Shop by Element — existing, kept -->
+<section class="section--sm">
+  <div class="wrap">
+    <span class="kept-tag">Existing — Unchanged</span>
+    <div class="section-head" style="margin-top:1rem;">
+      <span class="label">Why Elements</span>
+      <h2>Choose By Need, Not Just Fragrance</h2>
+      <p>Every product is arranged around a natural element, so each one has a purpose — to refresh, warm, ground, clear or soften the space around you.</p>
+    </div>
+  </div>
+  <div class="elements-strip">
+    <div class="el-tile"><span class="e">💧</span>Water</div>
+    <div class="el-tile"><span class="e">🌿</span>Air</div>
+    <div class="el-tile"><span class="e">🕯️</span>Fire</div>
+    <div class="el-tile"><span class="e">🌱</span>Earth</div>
+    <div class="el-tile"><span class="e">✨</span>Space</div>
+  </div>
+</section>
+
+<!-- Best sellers — existing, kept -->
+<section class="section--sm" style="background:var(--cream2);">
+  <div class="wrap">
+    <span class="kept-tag">Existing — Unchanged</span>
+    <div class="section-head" style="margin-top:1rem;">
+      <span class="label">Best Sellers By Category</span>
+      <h2>One Favorite From Each Element</h2>
+    </div>
+    <div class="bs-grid">
+      <div class="bs-card"><div class="ph">🕯️</div><div class="name">Incense — Sandalwood</div><div class="price">Rs. 251.00</div></div>
+      <div class="bs-card"><div class="ph">🧂</div><div class="name">Bath Salt</div><div class="price">Rs. 251.00</div></div>
+      <div class="bs-card"><div class="ph">🪔</div><div class="name">Akhand Diya</div><div class="price">Rs. 209.00</div></div>
+      <div class="bs-card"><div class="ph">🌾</div><div class="name">Pot Potpourri</div><div class="price">Rs. 167.00</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Sacred Story — NEW -->
+<section class="sacred-story-section">
+  <div class="wrap">
+    <span class="new-tag">New Section</span>
+    <div class="sacred-story-grid" style="margin-top:1rem;">
+      <div class="sacred-story-text">
+        <span class="label">Our Sacred Story</span>
+        <h2>Born from Gaumata.<br>Blossomed through Nature.</h2>
+        <p>Gauflora began with a feeling — the quiet presence of cows in the courtyard, the fragrance of fresh flowers near the mandir. What the world sees as waste, we see as worship, transformed by ethical gaushala partners across India into everyday sacred rituals.</p>
+        <a href="our-story.html" class="btn-outline">Read Our Story →</a>
+      </div>
+      <div class="sacred-story-img"><div class="ph">🐄</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Explore Rituals redirect — NEW -->
+<section class="section--sm" style="background:var(--green); text-align:center; padding-top:3rem; padding-bottom:3rem;">
+  <span class="new-tag" style="background:var(--gold);">New Section</span>
+  <h3 class="serif" style="font-style:italic; font-size:1.5rem; color:var(--white); margin-top:1rem; margin-bottom:1.2rem;">Explore Our Rituals</h3>
+  <a href="ritual.html" class="btn-outline light">Discover the Panchtatva Journal →</a>
+</section>
+
+<!-- Shop By The Moment — NEW -->
+<section>
+  <div class="wrap">
+    <span class="new-tag">New Section</span>
+    <div class="section-head center" style="margin-top:1rem;">
+      <span class="label">Shop By The Moment</span>
+      <h2>Six Moods. Endless Rituals.</h2>
+      <p>What do you need today?</p>
+    </div>
+    <div class="moment-grid">
+      <div class="moment-card"><div class="e">🌙</div><h4>Wind Down</h4><p>Evening calm products for restful nights.</p></div>
+      <div class="moment-card"><div class="e">🪔</div><h4>Festive Glow</h4><p>Diwali &amp; celebration picks.</p></div>
+      <div class="moment-card"><div class="e">🧘</div><h4>Morning Ritual</h4><p>Focus &amp; clarity to start the day.</p></div>
+      <div class="moment-card"><div class="e">🛁</div><h4>Self-Care Sunday</h4><p>Bath &amp; body rituals for deep rest.</p></div>
+      <div class="moment-card"><div class="e">🙏</div><h4>Sacred Space</h4><p>Puja &amp; spiritual corner essentials.</p></div>
+      <div class="moment-card"><div class="e">🎁</div><h4>Gift Someone</h4><p>Thoughtfully curated gifting collections.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust badges — NEW -->
+<section class="badges-section section--sm">
+  <div class="wrap">
+    <span class="new-tag">New Section</span>
+  </div>
+  <div class="badges-row" style="margin-top:1rem;">
+    <div class="badge-item"><span class="e">🌱</span><span>Ethically Sourced</span></div>
+    <div class="badge-item"><span class="e">✋</span><span>Handcrafted</span></div>
+    <div class="badge-item"><span class="e">🚫</span><span>No Synthetic Fillers</span></div>
+    <div class="badge-item"><span class="e">🚚</span><span>Pan-India Shipping</span></div>
+  </div>
+</section>
+
+<!-- Instagram — NEW -->
+<section class="insta-section">
+  <div class="wrap">
+    <span class="new-tag">New Section</span>
+    <div class="section-head center" style="margin-top:1rem;">
+      <h2>Follow the Ritual</h2>
+      <p class="insta-handle">@Gauflora_official</p>
+    </div>
+    <div class="insta-grid">
+      <div class="ph">🌿</div><div class="ph">🕯️</div><div class="ph">💧</div>
+      <div class="ph">🌱</div><div class="ph">✨</div><div class="ph">🪔</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Gau<em>flora</em></div>
+        <p class="footer-desc">Premium natural wellness products rooted in India's ritualistic heritage. Handcrafted with purity, tradition, and intention.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul><li><a href="#">Shop All</a></li><li><a href="#">Gift Sets</a></li><li><a href="corporate-gifting.html">Corporate Gifting</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="our-story.html">Our Story</a></li><li><a href="ritual.html">Rituals</a></li><li><a href="#">Contact Us</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Returns</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Gauflora. All rights reserved.</span><span>Sample design — The Night Marketer</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
